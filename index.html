@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KL Admissions</title>
+<style>
+:root {
+  --bg: #f3f6fc; --card: white; --text: #202b3c;
+  --primary: #2457c5;
+}
+:root[data-theme="dark"] {
+  --bg: #101827; --card: #1b2638; --text: #edf2fb;
+  --primary: #83aaff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #101827; --card: #1b2638; --text: #edf2fb;
+    --primary: #83aaff;
+  }
+}
+body {
+  margin: 0; font-family: Arial; text-align: center;
+  background: var(--bg); color: var(--text);
+  transition: 0.3s;
+}
+header, footer, main {
+  background: var(--card); padding: 20px; margin: 15px auto;
+}
+main { width: 85%; max-width: 550px; animation: fade 0.8s; }
+h2, legend { color: var(--primary); }
+input, select {
+  display: block; width: 95%; padding: 9px; margin: 8px 0;
+  background: var(--bg); color: var(--text);
+}
+button {
+  padding: 10px; background: var(--primary);
+  color: white; border: 0; cursor: pointer;
+  transition: 0.2s;
+}
+button:hover { transform: scale(1.05); }
+@keyframes fade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>KL Admissions</h1>
+  <nav>Programmes | Apply Online | Track Status</nav>
+  <button id="themeBtn" type="button">Toggle Dark Mode</button>
+</header>
+ 
+<main>
+  <h2>Online Admission Application</h2>
+  <form>
+    <fieldset>
+      <legend>Personal Details</legend>
+      <label>Full Name:</label><input type="text" required>
+      <label>Email:</label><input type="email" required>
+      <label>Mobile:</label><input type="tel" required>
+    </fieldset>
+    <fieldset>
+      <legend>Academic Preferences</legend>
+      <label>Programme:</label>
+      <select><option>B.Tech</option><option>BBA</option>
+        <option>BCA</option><option>MBA</option></select>
+      <label>Percentage:</label><input type="number">
+      <label>Upload Marksheet:</label><input type="file">
+    </fieldset>
+    <button type="submit">Submit Application</button>
+  </form>
+</main>
+ 
+<footer>© 2026 KL Admissions Portal</footer>
+ 
+<script>
+const page = document.documentElement;
+const btn = document.getElementById("themeBtn");
+ 
+btn.onclick = () => {
+  const dark = page.getAttribute("data-theme") === "dark";
+  page.setAttribute("data-theme", dark ? "light" : "dark");
+};
+</script>
+</body>
+</html>
