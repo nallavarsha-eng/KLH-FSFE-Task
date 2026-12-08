@@ -1,0 +1,21 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+}
+
+h2 {
+    text-align: center;
+}
+
+.employee {
+    width: 250px;
+    background-color: lightblue;
+    padding: 20px;
+    border: 3px solid navy;
+    margin: 30px auto;
+}
+
+.employee p {
+    margin: 15px 0;
+}
